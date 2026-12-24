@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>تصميم كمرة الونش</title><style>:root{--ink:#132532;--bg:#eef2f4;--st:#12364d;--mid:#2f6485;--y:#f4b400;--ok:#16704a;--no:#ad2a22;--ln:#d6e0e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Tahoma,"Segoe UI",sans-serif}
+header{background:var(--st);color:#fff;padding:18px 20px;border-bottom:10px solid;border-image:repeating-linear-gradient(135deg,var(--y) 0 14px,#10202b 14px 28px) 10}h1{margin:0;font-size:24px}header p{margin:0;opacity:.75}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;padding:16px;max-width:1220px;margin:auto;align-items:start}
+section{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:16px;margin-bottom:16px}h2{font-size:17px;margin:0 0 10px;color:var(--st);border-bottom:2px solid var(--ln);padding-bottom:6px}
+label{display:grid;grid-template-columns:1fr 150px;gap:8px;margin:7px 0;align-items:center}[hidden]{display:none}
+input,select,button{font:inherit;padding:7px;width:100%;min-width:0;border:1px solid #b9c8d1;border-radius:4px;background:#fff;color:inherit}
+button{background:var(--y);border:0;font-weight:700;margin-top:10px;cursor:pointer}:focus-visible{outline:3px solid var(--mid)}
+#verdict{font-size:28px;font-weight:700;color:#fff;padding:14px 18px;border-radius:6px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--ln);padding:8px 5px;text-align:start}td+td{direction:ltr;text-align:left}
+svg{width:100%;height:auto;direction:ltr}input[type=range]{direction:ltr;accent-color:var(--y);border:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}#checks{grid-column:1/-1;border-top:6px solid var(--st)}
+meter{width:90px;height:14px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:10px}.two{grid-template-columns:1fr;gap:0}label{grid-template-columns:1fr 140px}#chk{font-size:12px}meter{display:none}}
+</style></head><body><header><h1>تصميم كمرة الونش</h1><p>Crane Runway Girder Design — ECP (ASD)</p></header><main>
+<div><section><h2>المدخلات</h2>
+<label>البحر L (m)<input id="L" type="number" step="any" value="7"></label>
+<label>قدرة الونش (t)<input id="cap" type="number" step="any" value="10"></label>
+<label>عدد العجل<input id="n" type="number" min="1" max="12" value="2"></label>
+<label>المسافات بين العجل (m)<input id="sp" value="2.5"></label>
+<label>أقصى حمل عجلة (t)<input id="P" type="number" step="any" value="8"></label>
+<label>معامل الصدم I<select id="I"><option value="0.25">ميكانيكي 0.25</option><option value="0.1">يدوي 0.10</option></select></label>
+<label>القوة الأفقية (%)<input id="surge" type="number" step="any" value="10"></label>
+<label>رتبة الحديد<select id="Fy"><option value="2.4">St 37</option><option value="2.8">St 44</option><option value="3.6">St 52</option></select></label>
+<label>الوزن الذاتي (kg/m) — صفر = وزن القطاع<input id="ow" type="number" value="120"></label>
+<label>قطاع HEB<select id="sec"></select></label>
+<label>الإضافة فوق الشفة<select id="type"><option value="0">بدون</option><option value="1">لوح Plate</option><option value="2">كمرة U (UPN)</option></select></label>
+<label class="pl">عرض اللوح (mm)<input id="pb" type="number" value="320"></label>
+<label class="pl">سمك اللوح (mm)<input id="pt" type="number" value="10"></label>
+<label class="up">قطاع UPN<select id="upn"></select></label>
+<button id="sug">اقترح أخف قطاع آمن</button><div id="msg"></div></section></div>
+<div><div id="verdict"></div>
+<section><h2>حركة الونش على الكمرة</h2><svg id="crane" viewBox="0 0 400 100"></svg><input id="pos" type="range" step="0.01" aria-label="موضع الونش"><div id="now"></div></section>
+<div class="two"><section><h2>مغلف أقصى عزم (t.m)</h2><svg id="gM" viewBox="0 0 400 190"></svg></section><section><h2>مغلف أقصى قص (t)</h2><svg id="gV" viewBox="0 0 400 190"></svg></section></div>
+<section><h2>النتائج</h2><table id="tb"></table></section></div>
+<section id="checks"><h2>Checks</h2><table id="chk"></table></section>
+</main><script src="wasm.js"></script><script src="app.js"></script></body></html>
